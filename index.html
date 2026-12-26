@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice Study Assistant — Firefox Install</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --border: #334155;
+        --warn-bg: #451a03;
+        --warn-border: #92400e;
+        --warn-text: #fde68a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .meta {
+      margin: 10px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .section {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    ul, ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(100, 116, 139, 0.18);
+    }
+    .note {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.85rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Practice Study Assistant</h1>
+    <p class="subtitle">Version 13.1.0 &middot; Firefox (Manifest V3, 140+)</p>
+
+    <!-- Replace href with your exact Mozilla-signed .xpi filename or GitHub Release URL -->
+    <a class="btn" id="installBtn" href="./cfd6d336cfe1413799ea-13.1.0.xpi" type="application/x-xpinstall">
+      Add to Firefox
+    </a>
+    <p class="meta">Requires a Mozilla-signed <code>.xpi</code> file.</p>
+
+    <div class="note hidden" id="nonFirefoxNote">
+      You are not using Firefox. Open this page in <strong>Mozilla Firefox</strong> to install the extension, or download the file and install it manually via <code>about:addons</code>.
+    </div>
+
+    <div class="section">
+      <h2>Keyboard Shortcuts</h2>
+      <ul>
+        <li><code>Alt+Q</code> &mdash; Calibrate Question Region</li>
+        <li><code>Alt+X</code> &mdash; Analyze Practice Question</li>
+        <li><code>Alt+A</code> &mdash; View Last Answer &amp; Confidence</li>
+        <li><code>Alt+Z</code> &mdash; Clear Saved Data</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>If Firefox Downloads Instead of Installing</h2>
+      <ol>
+        <li>Open <code>about:addons</code> in Firefox.</li>
+        <li>Click the gear icon &rarr; <strong>Install Add-on From File...</strong></li>
+        <li>Select the downloaded <code>practice-study-assistant.xpi</code> file.</li>
+      </ol>
+    </div>
+
+    <p class="meta" style="margin-top:18px;">
+      For authorized self-study practice only. Cropped question regions are sent to Google Gemini when you press <code>Alt+X</code>.
+    </p>
+  </main>
+
+  <script>
+    if (!/Firefox\//i.test(navigator.userAgent)) {
+      document.getElementById("nonFirefoxNote").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
